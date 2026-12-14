@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visitas médicas · Hematología · Hospital San Ignacio</title>
-<meta name="claude:search" content="Agenda de visitas médicas de laboratorios para el servicio de hematología del Hospital San Ignacio en Bogotá. Cada reserva queda pendiente hasta que el administrador la confirma. Se ve como una lista de tarjetas agrupadas por mes.">
+<meta name="claude:search" content="Agenda de visitas médicas de laboratorios para el servicio de hematología del Hospital San Ignacio en Bogotá. Cada fecha tiene dos cupos; cada solicitud queda pendiente hasta que el administrador la confirma. Se ve como una lista de tarjetas agrupadas por mes.">
 <style>
 :root{--bg:#f5f7f8;--card:#fff;--ink:#1d2a33;--mut:#6b7b86;--line:#dfe6eb;--ok:#0f7b6c;--okbg:#e3f4f1;--busy:#9a5b00;--busybg:#fff3df;--conf:#0b5d8a;--confbg:#e2eef7;--acc:#0b5d8a;--red:#b3261e}
 *{box-sizing:border-box}
@@ -13,14 +12,16 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 header{background:var(--acc);color:#fff;padding:20px 18px}
 header h1{margin:0;font-size:20px}
 header p{margin:4px 0 0;opacity:.9;font-size:14px}
-main{max-width:880px;margin:0 auto;padding:16px}
+main{max-width:920px;margin:0 auto;padding:16px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
 .stats{color:var(--mut)}
 select,input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0;width:100%}
 h2{font-size:14px;text-transform:capitalize;color:var(--mut);margin:22px 0 8px;letter-spacing:.2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .date{font-weight:600;text-transform:capitalize}
+.slot{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px}
+.slot-title{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
 .badge{align-self:flex-start;font-size:12px;padding:3px 9px;border-radius:999px}
 .b-free{background:var(--okbg);color:var(--ok)}
 .b-pend{background:var(--busybg);color:var(--busy)}
@@ -32,6 +33,7 @@ button{font:inherit;border:0;border-radius:8px;padding:9px 12px;cursor:pointer;b
 button.sec{background:#eef2f4;color:var(--ink)}
 button.ok{background:var(--ok)}
 button.danger{background:#fff;color:var(--red);border:1px solid #f0c9c6}
+button:disabled{opacity:.5;cursor:not-allowed}
 form{display:none;flex-direction:column;gap:8px}
 form.open{display:flex}
 .msg{font-size:13px;color:var(--red);min-height:1em}
@@ -41,7 +43,7 @@ form.open{display:flex}
 <body>
 <header>
   <h1>Visitas médicas · Hematología</h1>
-  <p>Hospital San Ignacio, Bogotá · Fechas de apoyo de laboratorios, junta CJO 2027</p>
+  <p>Hospital San Ignacio, Bogotá · Fechas de apoyo de laboratorios, junta CJO 2027 · 2 cupos por fecha</p>
   <p style="margin-top:10px"><a href="https://wa.me/573046061219" style="display:inline-block;background:#fff;color:#0b5d8a;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px">WhatsApp para dudas: 304 606 1219</a></p>
 </header>
 <main>
@@ -49,27 +51,30 @@ form.open{display:flex}
     <div class="stats" id="stats"></div>
     <select id="filter" style="width:auto">
       <option value="all">Todas las fechas</option>
-      <option value="free">Solo libres</option>
-      <option value="pend">Solo pendientes</option>
-      <option value="conf">Solo confirmadas</option>
+      <option value="free">Con cupo libre</option>
+      <option value="pend">Con solicitud pendiente</option>
+      <option value="conf">Con cupo confirmado</option>
     </select>
   </div>
   <div id="notice" class="notice" hidden></div>
   <div id="app"></div>
 </main>
 <datalist id="labs"><option value="J&amp;J"></option><option value="GSK"></option></datalist>
-<script id="seed" type="application/json">[{"f":"2026-12-09","l":"","r":"","s":""},{"f":"2027-01-14","l":"","r":"","s":""},{"f":"2027-01-28","l":"","r":"","s":""},{"f":"2027-02-11","l":"J&J","r":"Shirley Escobar","s":"c"},{"f":"2027-02-25","l":"","r":"","s":""},{"f":"2027-03-11","l":"","r":"","s":""},{"f":"2027-04-01","l":"","r":"","s":""},{"f":"2027-04-15","l":"","r":"","s":""},{"f":"2027-04-29","l":"","r":"","s":""},{"f":"2027-05-13","l":"GSK","r":"Iveth Villamizar","s":"c"},{"f":"2027-05-27","l":"","r":"","s":""},{"f":"2027-06-10","l":"","r":"","s":""},{"f":"2027-06-24","l":"","r":"","s":""},{"f":"2027-07-08","l":"","r":"","s":""},{"f":"2027-07-22","l":"","r":"","s":""},{"f":"2027-08-05","l":"","r":"","s":""},{"f":"2027-08-19","l":"","r":"","s":""},{"f":"2027-09-02","l":"","r":"","s":""},{"f":"2027-09-16","l":"GSK","r":"Iveth Villamizar","s":"c"},{"f":"2027-09-30","l":"","r":"","s":""},{"f":"2027-10-14","l":"J&J","r":"Shirley Escobar","s":"c"},{"f":"2027-10-28","l":"","r":"","s":""},{"f":"2027-11-11","l":"","r":"","s":""},{"f":"2027-12-25","l":"","r":"","s":""}]</script>
 <script>
-// Copia pristina del documento, tomada antes de dibujar nada.
-const ORIGINAL = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-const OPEN = '<script id="seed" type="application/json">';
-const CLOSE = "<\/script>";
+// Fechas de apoyo tomadas del Excel de la junta CJO 2027. Cada fecha tiene dos cupos.
+const DATES = ["2026-12-09","2027-01-14","2027-01-28","2027-02-11","2027-02-25","2027-03-11","2027-04-01","2027-04-15","2027-04-29","2027-05-13","2027-05-27","2027-06-10","2027-06-24","2027-07-08","2027-07-22","2027-08-05","2027-08-19","2027-09-02","2027-09-16","2027-09-30","2027-10-14","2027-10-28","2027-11-11","2027-12-25"];
+const SLOTS = [1, 2];
 const TODAY = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10); // hora de Bogotá
 
-// s: "" libre · "p" pendiente de aprobación · "c" confirmada
-let state = JSON.parse(document.getElementById("seed").textContent);
-let writer = null;
-let isAdmin = false;
+// Modelo en la base de datos:
+//  confirmadas/<fecha>-<cupo>      -> {lab, res}   (solo el administrador escribe)
+//  solicitudes/<id-usuario>        -> {reqs: {<fecha>-<cupo>: {lab, res}}}  (cada persona solo escribe la suya)
+let db = null, uid = null, isAdmin = false;
+let confirmed = {};   // clave de cupo -> {lab, res}
+let requests = [];    // [{uid, reqs}]
+let myReqs = {};      // mis solicitudes: clave de cupo -> {lab, res}
+let editing = null;   // cupo con formulario abierto (no redibujar mientras tanto)
+
 const app = document.getElementById("app");
 const notice = document.getElementById("notice");
 
@@ -92,132 +97,154 @@ function line(label, value) {
   p.append(el("b", "", label + " "), document.createTextNode(value));
   return p;
 }
-const STATUS = {
-  "": ["Libre", "b-free"],
-  "p": ["Pendiente de aprobación", "b-pend"],
-  "c": ["Confirmada", "b-conf"],
-};
+function showNotice(text) {
+  notice.textContent = text;
+  notice.hidden = !text;
+}
+const keyOf = (f, n) => f + "-" + n;
 
-function card(d) {
-  const past = d.f < TODAY;
-  const c = el("div", "card" + (past ? " past" : ""));
-  c.append(el("div", "date", fmtDay(d.f) + (past ? " · pasada" : "")));
-  const [label, cls] = STATUS[d.s || ""];
-  c.append(el("span", "badge " + cls, label));
-  if (d.l) c.append(line("Laboratorio:", d.l), line("Responsable:", d.r));
+// Estado de un cupo según la base de datos.
+function slotState(k) {
+  if (confirmed[k]) return { s: "c", ...confirmed[k] };
+  const pend = requests
+    .filter(r => r.reqs && r.reqs[k])
+    .map(r => ({ uid: r.uid, ...r.reqs[k] }));
+  return pend.length ? { s: "p", pend } : { s: "" };
+}
 
-  // Quién puede tocar qué: cualquiera reserva fechas libres y corrige o cancela lo pendiente;
-  // solo el administrador aprueba, edita o libera las confirmadas.
-  const canEdit = isAdmin || d.s !== "c";
-  const form = el("form");
-  const inLab = el("input");
-  inLab.placeholder = "Laboratorio (ej. J&J, GSK)";
-  inLab.setAttribute("list", "labs");
-  inLab.value = d.l || "";
-  const inRes = el("input");
-  inRes.placeholder = "Nombre del responsable";
-  inRes.value = d.r || "";
-  const msg = el("div", "msg");
-  const save = el("button", "", d.s ? "Guardar cambios" : "Enviar a aprobación");
-  const cancel = el("button", "sec", "Cancelar");
-  const formRow = el("div", "row");
-  formRow.append(save, cancel);
-  form.append(inLab, inRes, msg, formRow);
+function slotBox(f, n) {
+  const k = keyOf(f, n);
+  const st = slotState(k);
+  const mine = myReqs[k];
+  const box = el("div", "slot");
+  box.append(el("div", "slot-title", "Cupo " + n));
+  const labels = { "": ["Libre", "b-free"], "p": ["Pendiente de aprobación", "b-pend"], "c": ["Confirmado", "b-conf"] };
+  const [lab, cls] = labels[st.s];
+  box.append(el("span", "badge " + cls, lab));
 
   const actions = el("div", "row");
-  if (!d.s) {
-    const reserve = el("button", "", "Reservar");
-    reserve.onclick = () => { form.classList.add("open"); inLab.focus(); };
-    actions.append(reserve);
-  } else if (canEdit) {
-    const edit = el("button", "sec", "Editar");
-    edit.onclick = () => { form.classList.toggle("open"); inLab.focus(); };
-    actions.append(edit);
-  }
-  if (isAdmin && d.s === "p") {
-    const approve = el("button", "ok", "Aprobar");
-    approve.onclick = () => persist(state.map(x => x.f === d.f ? { ...x, s: "c" } : x));
-    actions.append(approve);
-  }
-  if (d.s && canEdit) {
-    const lib = el("button", "danger", "Liberar");
-    let armed = false;
-    lib.onclick = () => {
-      if (!armed) {
-        armed = true;
-        lib.textContent = "¿Confirmar liberar?";
-        setTimeout(() => { armed = false; lib.textContent = "Liberar"; }, 4000);
-        return;
+  let direct = false;
+  const form = el("form");
+  const inLab = el("input"); inLab.placeholder = "Laboratorio (ej. J&J, GSK)"; inLab.setAttribute("list", "labs");
+  const inRes = el("input"); inRes.placeholder = "Nombre del responsable";
+  const msg = el("div", "msg");
+  const save = el("button", "", "Enviar a aprobación");
+  const cancel = el("button", "sec", "Cancelar");
+  const frow = el("div", "row"); frow.append(save, cancel);
+  form.append(inLab, inRes, msg, frow);
+
+  if (st.s === "c") {
+    box.append(line("Laboratorio:", st.lab), line("Responsable:", st.res));
+    if (isAdmin) {
+      const lib = el("button", "danger", "Liberar");
+      let armed = false;
+      lib.onclick = () => {
+        if (!armed) { armed = true; lib.textContent = "¿Confirmar liberar?"; setTimeout(() => { armed = false; lib.textContent = "Liberar"; }, 4000); return; }
+        run(() => db.collection("confirmadas").doc(k).delete());
+      };
+      actions.append(lib);
+    }
+  } else if (st.s === "p") {
+    st.pend.forEach(p => {
+      box.append(line("Solicitud:", p.lab + " · " + p.res + (p.uid === uid ? " (tuya)" : "")));
+      if (isAdmin) {
+        const ok = el("button", "ok", "Aprobar " + p.lab);
+        ok.onclick = () => run(() => db.collection("confirmadas").doc(k).set({ lab: p.lab, res: p.res }));
+        actions.append(ok);
       }
-      persist(state.map(x => x.f === d.f ? { f: x.f, l: "", r: "", s: "" } : x));
-    };
-    actions.append(lib);
+    });
   }
 
-  cancel.onclick = () => form.classList.remove("open");
-  save.onclick = () => {
+  if (st.s !== "c") {
+    if (isAdmin) {
+      const r = el("button", "sec", "Reservar directo");
+      r.onclick = () => { direct = true; editing = k; save.textContent = "Confirmar reserva"; form.classList.add("open"); inLab.focus(); };
+      actions.append(r);
+    }
+    if (mine) {
+      const ed = el("button", "sec", "Editar mi solicitud");
+      ed.onclick = () => { editing = k; form.classList.toggle("open"); inLab.focus(); };
+      const cn = el("button", "danger", "Cancelar mi solicitud");
+      cn.onclick = () => run(() => saveMine(k, null));
+      actions.append(ed, cn);
+      inLab.value = mine.lab; inRes.value = mine.res;
+    } else {
+      const req = el("button", "", "Solicitar cupo");
+      req.onclick = () => { editing = k; form.classList.add("open"); inLab.focus(); };
+      actions.append(req);
+    }
+  }
+  if (!db) actions.querySelectorAll("button").forEach(b => b.disabled = true);
+
+  cancel.onclick = () => { editing = null; form.classList.remove("open"); };
+  save.onclick = async () => {
     const lab = inLab.value.trim(), res = inRes.value.trim();
     if (!lab || !res) { msg.textContent = "Escribe el laboratorio y el responsable."; return; }
-    // Cualquier reserva o cambio vuelve a pendiente; solo el administrador la confirma.
-    // Si el administrador edita, conserva su confirmación.
-    const status = isAdmin ? (d.s || "p") : "p";
-    persist(state.map(x => x.f === d.f ? { f: x.f, l: lab, r: res, s: status } : x));
+    const confirmDirect = direct && isAdmin;
+    await run(() => confirmDirect
+      ? db.collection("confirmadas").doc(k).set({ lab, res })
+      : saveMine(k, { lab, res }));
+    editing = null;
+    form.classList.remove("open");
+    render();
   };
 
-  c.append(actions, form);
+  box.append(actions, form);
+  return box;
+}
+
+function card(f) {
+  const past = f < TODAY;
+  const c = el("div", "card" + (past ? " past" : ""));
+  c.append(el("div", "date", fmtDay(f) + (past ? " · pasada" : "")));
+  SLOTS.forEach(n => c.append(slotBox(f, n)));
   return c;
 }
 
+// Mis solicitudes: solo yo escribo mi documento.
+async function saveMine(k, val) {
+  const next = { ...myReqs };
+  if (val) next[k] = val; else delete next[k];
+  await db.collection("solicitudes").doc(uid).set({ reqs: next });
+}
+
+async function run(fn) {
+  if (!db) { showNotice("Inicia sesión en claude.ai con permiso de colaborador para reservar."); return; }
+  try {
+    await fn();
+    showNotice("");
+  } catch (e) {
+    showNotice("No se pudo guardar el cambio. Revisa tu acceso o intenta de nuevo.");
+  }
+}
+
 function render() {
+  if (editing) return; // no redibujar mientras alguien escribe en un formulario
   const filter = document.getElementById("filter").value;
-  const libres = state.filter(x => !x.s).length;
-  const pend = state.filter(x => x.s === "p").length;
+  const all = [];
+  DATES.forEach(f => SLOTS.forEach(n => all.push(slotState(keyOf(f, n)).s)));
+  const libres = all.filter(s => !s).length;
+  const pend = all.filter(s => s === "p").length;
   document.getElementById("stats").textContent =
-    libres + " libres · " + pend + " pendientes · " + state.length + " fechas";
+    libres + " cupos libres · " + pend + " pendientes · " + all.length + " cupos";
   app.textContent = "";
   const groups = new Map();
-  state.forEach(d => {
-    const s = d.s || "";
-    if (filter === "free" && s) return;
-    if (filter === "pend" && s !== "p") return;
-    if (filter === "conf" && s !== "c") return;
-    const key = d.f.slice(0, 7);
-    if (!groups.has(key)) groups.set(key, { title: fmtMonth(d.f), items: [] });
-    groups.get(key).items.push(d);
+  DATES.forEach(f => {
+    const states = SLOTS.map(n => slotState(keyOf(f, n)).s);
+    if (filter === "free" && !states.includes("")) return;
+    if (filter === "pend" && !states.includes("p")) return;
+    if (filter === "conf" && !states.includes("c")) return;
+    const key = f.slice(0, 7);
+    if (!groups.has(key)) groups.set(key, { title: fmtMonth(f), items: [] });
+    groups.get(key).items.push(f);
   });
   groups.forEach(g => {
     app.append(el("h2", "", g.title));
     const grid = el("div", "grid");
-    g.items.forEach(d => grid.append(card(d)));
+    g.items.forEach(f => grid.append(card(f)));
     app.append(grid);
   });
   if (!groups.size) app.append(el("div", "notice", "No hay fechas con este filtro."));
-}
-
-async function persist(next) {
-  const prev = state;
-  state = next;
-  render();
-  if (!writer) {
-    showNotice("Esta vista no puede guardar cambios. Pide al dueño de la página que te dé acceso de edición.");
-    state = prev; render();
-    return;
-  }
-  try {
-    const json = JSON.stringify(state).replace(/</g, "\\u003c");
-    const start = ORIGINAL.indexOf(OPEN);
-    const end = ORIGINAL.indexOf(CLOSE, start);
-    const html = ORIGINAL.slice(0, start + OPEN.length) + json + ORIGINAL.slice(end);
-    await writer.publish(html);
-  } catch (e) {
-    state = prev; render();
-    showNotice("No se pudo guardar el cambio. Puede que alguien haya reservado al mismo tiempo; intenta de nuevo.");
-  }
-}
-
-function showNotice(text) {
-  notice.textContent = text;
-  notice.hidden = false;
 }
 
 document.getElementById("filter").onchange = render;
@@ -225,18 +252,31 @@ render();
 
 (async () => {
   try {
-    const user = window.claude && window.claude.use ? await window.claude.use("user") : null;
-    isAdmin = user ? ((await user.isOwner()) ?? false) : false;
+    const cl = window.claude && window.claude.use ? window.claude : null;
+    db = cl ? await cl.use("db") : null;
+    const user = cl ? await cl.use("user") : null;
+    if (user) {
+      uid = await user.id();
+      isAdmin = (await user.isOwner()) ?? false;
+    }
   } catch (e) {
-    isAdmin = false;
+    db = null;
   }
-  render();
-  try {
-    writer = window.claude && window.claude.use ? await window.claude.use("artifact") : null;
-  } catch (e) {
-    writer = null;
+  if (!db) {
+    showNotice("Para ver y reservar cupos, inicia sesión en claude.ai con permiso de colaborador.");
+    render();
+    return;
   }
-  if (!writer) showNotice("Esta vista no puede guardar cambios. Puedes consultar las fechas, pero no reservar.");
+  db.collection("confirmadas").onSnapshot(snap => {
+    confirmed = {};
+    snap.docs.forEach(d => { confirmed[d.id] = d.data(); });
+    render();
+  });
+  db.collection("solicitudes").onSnapshot(snap => {
+    requests = snap.docs.map(d => ({ uid: d.id, reqs: (d.data() || {}).reqs || {} }));
+    myReqs = (requests.find(r => r.uid === uid) || {}).reqs || {};
+    render();
+  });
 })();
 </script>
 </body>
